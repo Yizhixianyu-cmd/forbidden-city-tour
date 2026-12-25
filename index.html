@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>紫禁城 · 中轴漫游</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a href="#stage-main" class="skip-link">跳至故宫漫游主视图</a>
+
+    <!-- Compact single-line top bar floating cleanly over the full-bleed 3D palace -->
+    <header class="top-bar" id="top-bar">
+      <div class="brand-group">
+        <span class="brand-seal" aria-hidden="true">故</span>
+        <span class="brand-title">紫禁城</span>
+      </div>
+
+      <!-- Desktop inline non-button segmented controls -->
+      <div class="desktop-controls" aria-label="游览环境设置">
+        <fieldset class="segmented-control" id="atmosphere-group">
+          <legend class="visually-hidden">选择故宫时辰与天色</legend>
+          <input type="radio" name="atmosphere" id="atm-snow" value="snow" checked />
+          <label for="atm-snow">初雪</label>
+          <input type="radio" name="atmosphere" id="atm-dawn" value="dawn" />
+          <label for="atm-dawn">晨曦</label>
+          <input type="radio" name="atmosphere" id="atm-sunset" value="sunset" />
+          <label for="atm-sunset">落日</label>
+          <input type="radio" name="atmosphere" id="atm-night" value="night" />
+          <label for="atm-night">灯夜</label>
+        </fieldset>
+
+        <fieldset class="segmented-control" id="mode-group">
+          <legend class="visually-hidden">选择游览视角模式</legend>
+          <input type="radio" name="viewmode" id="mode-tour" value="tour" checked />
+          <label for="mode-tour">导览</label>
+          <input type="radio" name="viewmode" id="mode-walk" value="walk" />
+          <label for="mode-walk">漫步</label>
+          <input type="radio" name="viewmode" id="mode-aerial" value="aerial" />
+          <label for="mode-aerial">俯瞰</label>
+        </fieldset>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-action mobile-only"
+          id="mobile-settings-btn"
+          popovertarget="mobile-controls-popover"
+        >
+          天色与视角
+        </button>
+
+        <button
+          type="button"
+          class="icon-action"
+          id="btn-sound"
+          aria-pressed="false"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span>雅乐</span>
+        </button>
+
+        <button type="button" class="icon-action" id="btn-postcard">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>留影</span>
+        </button>
+
+        <button type="button" class="icon-action primary-subtle" id="btn-codex">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>建筑志</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Native popover for mobile viewport atmosphere & camera controls -->
+    <div id="mobile-controls-popover" popover="auto" class="mobile-popover">
+      <div class="popover-section">
+        <span class="popover-label">时辰与天色</span>
+        <fieldset class="segmented-control full-width" id="mobile-atmosphere-group">
+          <legend class="visually-hidden">选择故宫时辰与天色</legend>
+          <input type="radio" name="mobile-atmosphere" id="m-atm-snow" value="snow" checked />
+          <label for="m-atm-snow">初雪</label>
+          <input type="radio" name="mobile-atmosphere" id="m-atm-dawn" value="dawn" />
+          <label for="m-atm-dawn">晨曦</label>
+          <input type="radio" name="mobile-atmosphere" id="m-atm-sunset" value="sunset" />
+          <label for="m-atm-sunset">落日</label>
+          <input type="radio" name="mobile-atmosphere" id="m-atm-night" value="night" />
+          <label for="m-atm-night">灯夜</label>
+        </fieldset>
+      </div>
+      <div class="popover-section">
+        <span class="popover-label">游览视角</span>
+        <fieldset class="segmented-control full-width" id="mobile-mode-group">
+          <legend class="visually-hidden">选择游览视角模式</legend>
+          <input type="radio" name="mobile-viewmode" id="m-mode-tour" value="tour" checked />
+          <label for="m-mode-tour">导览</label>
+          <input type="radio" name="mobile-viewmode" id="m-mode-walk" value="walk" />
+          <label for="m-mode-walk">漫步</label>
+          <input type="radio" name="mobile-viewmode" id="m-mode-aerial" value="aerial" />
+          <label for="m-mode-aerial">俯瞰</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Full-bleed living 3D Forbidden City stage -->
+    <main id="stage-main" class="stage-main" tabindex="-1">
+      <canvas id="palace-canvas" aria-label="北京故宫紫禁城中轴线三维交互漫游场景"></canvas>
+
+      <!-- Opening poetic entrance layered transparently over the live Meridian Gate -->
+      <section class="entrance-stage" id="entrance-stage" aria-labelledby="hero-title">
+        <div class="entrance-inner">
+          <h1 id="hero-title" class="hero-title">紫禁城</h1>
+          <p class="hero-subtitle">穿行六百年中轴线，赏红墙金瓦、玉桥飞雪与重檐宫阙</p>
+          <button type="button" class="hero-cta" id="btn-enter-palace">启程入宫</button>
+        </div>
+      </section>
+
+      <!-- Subtle floating status HUD once entered -->
+      <aside class="hall-caption" id="hall-caption" hidden aria-live="polite">
+        <div class="hall-caption-head">
+          <h2 id="caption-title">午门</h2>
+          <span id="caption-counter" class="caption-counter">1 / 9</span>
+        </div>
+        <p id="caption-subtitle" class="caption-subtitle">紫禁城正门 · 五凤凌霄</p>
+        <p id="caption-tip" class="caption-tip">
+          拖拽可环顾宫阙，滚轮缩放远近；点击“建筑志”细读掌故。
+        </p>
+      </aside>
+
+      <!-- Walk mode subtle key hint -->
+      <aside class="walk-hud" id="walk-hud" hidden aria-live="polite">
+        <p>使用 W A S D 或方向键漫步中轴，按住 Shift 加快步履，拖拽画面环顾四周</p>
+      </aside>
+
+      <!-- Compact Central Axis bottom navigator -->
+      <nav class="axis-bar" id="axis-bar" hidden aria-label="紫禁城中轴线导览">
+        <div class="axis-controls">
+          <button type="button" class="axis-step-btn" id="btn-prev-stop" aria-label="上一处宫殿">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <ol class="axis-track" id="axis-track"></ol>
+
+          <button type="button" class="axis-step-btn" id="btn-next-stop" aria-label="下一处宫殿">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <button type="button" class="axis-auto-btn" id="btn-auto-tour">
+            自动漫游
+          </button>
+        </div>
+      </nav>
+    </main>
+
+    <!-- Native <dialog> Cultural Codex (建筑志与典故) -->
+    <dialog id="codex-dialog" class="palace-dialog codex-dialog" closedby="any" aria-labelledby="codex-title">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <h1 id="codex-title" class="dialog-heading">午门</h1>
+          <form method="dialog">
+            <button type="submit" class="dialog-close" autofocus aria-label="关闭建筑志">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="codex-body">
+          <figure class="codex-figure">
+            <img id="codex-image" src="./art/wumen-bridge.jpg" alt="" width="1280" height="720" loading="lazy" />
+            <figcaption id="codex-poem" class="codex-poem"></figcaption>
+          </figure>
+
+          <div class="codex-details">
+            <p id="codex-summary" class="codex-summary"></p>
+
+            <dl class="codex-specs">
+              <div>
+                <dt>营建年代</dt>
+                <dd id="codex-era"></dd>
+              </div>
+              <div>
+                <dt>建筑规制</dt>
+                <dd id="codex-roof"></dd>
+              </div>
+              <div>
+                <dt>脊兽与形制</dt>
+                <dd id="codex-beasts"></dd>
+              </div>
+            </dl>
+
+            <h2 class="codex-subhead">游览看点与掌故</h2>
+            <ul id="codex-highlights" class="codex-list"></ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Native <dialog> Souvenir Postcard Preview (留影故宫) -->
+    <dialog id="postcard-dialog" class="palace-dialog postcard-dialog" closedby="any" aria-labelledby="postcard-title">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <h1 id="postcard-title" class="dialog-heading">紫禁留影</h1>
+          <form method="dialog">
+            <button type="submit" class="dialog-close" autofocus aria-label="关闭留影窗口">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="postcard-body">
+          <img id="postcard-preview" src="" alt="刚拍摄的紫禁城纪念明信片预览" class="postcard-img" />
+          <div class="postcard-footer">
+            <p class="postcard-note">已为你加盖朱文“紫禁游记”印章并题录诗句，可保存为高清图片留念。</p>
+            <a id="postcard-download" class="primary-action-link" download="forbidden-city-postcard.png" href="#">
+              保存高清明信片
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Centralized polite screen-reader announcer -->
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
